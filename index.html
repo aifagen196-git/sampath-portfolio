@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampathreddy Hanmanthu — AI/ML Engineer</title>
+<meta name="description" content="Sampathreddy Hanmanthu is an AI/ML Engineer with 4+ years designing, training, and deploying large-scale machine learning and LLM systems — from real-time fraud detection to RAG pipelines, NLP, and production MLOps with Python, PyTorch, TensorFlow, Hugging Face, and LangChain.">
+<meta name="author" content="Sampathreddy Hanmanthu">
+<meta name="theme-color" content="#0A0D13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0D13;
+    --bg-2:#0E121A;
+    --surface:#131922;
+    --surface-2:#1A2230;
+    --line:rgba(155,178,210,.10);
+    --line-2:rgba(155,178,210,.20);
+    --ink:#EAEEF6;
+    --muted:#9BA8BC;
+    --faint:#66748A;
+    --accent:#E8B24C;
+    --accent-2:#F4CB78;
+    --accent-deep:#C9912E;
+    --accent-soft:rgba(232,178,76,.10);
+    --radius:18px; --radius-sm:11px; --pill:999px;
+    --container:1160px;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Manrope",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+    --t:.3s cubic-bezier(.4,0,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:82px;}
+  body{font-family:var(--body);background:var(--bg);color:var(--muted);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  ::selection{background:var(--accent);color:#15100A;}
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--accent-deep);border-radius:5px;}
+
+  .container{max-width:var(--container);margin:0 auto;padding:0 26px;}
+  .section{padding:102px 0;}
+  .section.alt{background:var(--bg-2);}
+
+  .label{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+  .label::before{content:"";width:24px;height:2px;background:var(--accent);}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.12;letter-spacing:-.02em;}
+  .title{font-size:clamp(1.95rem,4.4vw,2.7rem);font-weight:700;margin-bottom:14px;}
+  .subtitle{font-size:1.04rem;max-width:600px;margin-bottom:48px;color:var(--muted);}
+  .center{text-align:center;}
+  .center .label{justify-content:center;}
+  .center .subtitle{margin-left:auto;margin-right:auto;}
+
+  .btn{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-family:var(--mono);font-size:.85rem;font-weight:700;padding:13px 22px;border-radius:var(--pill);border:1.5px solid transparent;transition:transform var(--t),background var(--t),border-color var(--t),color var(--t),box-shadow var(--t);}
+  .btn .arr{transition:transform var(--t);}
+  .btn:hover .arr{transform:translateX(4px);}
+  .btn-primary{background:var(--accent);color:#15100A;box-shadow:0 8px 22px rgba(232,178,76,.22);}
+  .btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line-2);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:100;padding:16px 0;transition:padding var(--t),background var(--t),box-shadow var(--t);}
+  .nav.scrolled{padding:9px 0;background:rgba(10,13,19,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);}
+  .nav.menu-open,.nav.menu-open.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;box-shadow:none;}
+  .nav .container{display:flex;align-items:center;justify-content:space-between;gap:22px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.08rem;color:var(--ink);}
+  .logo .mk{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#15100A;display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:700;flex:0 0 auto;}
+  .nav-links{display:flex;gap:22px;align-items:center;}
+  .nav-links a{font-size:.88rem;font-weight:600;color:var(--muted);position:relative;padding:3px 0;transition:color var(--t);}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--accent);transition:width var(--t);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--pill);background:var(--accent-soft);border:1px solid rgba(232,178,76,.3);font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--accent-2);letter-spacing:.03em;}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,178,76,.45);}50%{box-shadow:0 0 0 7px rgba(232,178,76,0);}}
+  .menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:5px;}
+  .menu-btn span{width:23px;height:2px;background:var(--ink);border-radius:2px;transition:var(--t);}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.open span:nth-child(2){opacity:0;}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 0 80px;}
+  #net{position:absolute;inset:0;z-index:0;}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 42%,transparent 30%,rgba(10,13,19,.5) 75%,var(--bg) 100%);pointer-events:none;}
+  .hero .inner{position:relative;z-index:2;max-width:860px;padding:0 26px;}
+  .hero-eyebrow{display:inline-block;font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.06em;margin-bottom:20px;padding:7px 15px;border:1px solid var(--line-2);border-radius:var(--pill);background:rgba(10,13,19,.4);}
+  .hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;color:var(--ink);margin-bottom:14px;letter-spacing:-.03em;}
+  .hero .role{font-family:var(--mono);font-size:clamp(.95rem,2.4vw,1.3rem);color:var(--ink);margin-bottom:22px;min-height:1.5em;}
+  .hero .role .typed{color:var(--accent);}
+  .hero .role .cur{display:inline-block;width:3px;height:1.05em;background:var(--accent);margin-left:2px;vertical-align:text-bottom;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.desc{font-size:1.06rem;max-width:620px;margin:0 auto 32px;color:var(--muted);}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-bottom:30px;}
+  .socials{display:flex;gap:11px;justify-content:center;}
+  .socials a{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:var(--t);background:rgba(19,25,34,.5);}
+  .socials a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+  .socials svg{width:19px;height:19px;}
+  .down{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--faint);animation:bob 2s ease-in-out infinite;}
+  .down svg{width:26px;height:26px;}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:58px;}
+  .stat{padding:24px 22px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);transition:var(--t);}
+  .stat:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .stat .n{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--accent);letter-spacing:-.02em;}
+  .stat .l{font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.4;}
+
+  /* about */
+  .about-text{max-width:760px;margin:0 auto 0;text-align:center;}
+  .about-text p{font-size:1.08rem;margin-bottom:18px;}
+  .about-text strong{color:var(--ink);font-weight:600;}
+  .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px;}
+  .tech{padding:26px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:var(--t);}
+  .tech:hover{transform:translateY(-5px);border-color:var(--accent);}
+  .tech .ic{width:50px;height:50px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:var(--t);}
+  .tech:hover .ic{background:var(--accent);color:#15100A;}
+  .tech .ic svg{width:24px;height:24px;}
+  .tech h3{font-size:1.0rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .tech .tk{font-family:var(--mono);font-size:.72rem;color:var(--accent-2);margin-bottom:10px;line-height:1.5;}
+  .tech p{font-size:.85rem;line-height:1.6;}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .skill-cat{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:var(--t);}
+  .skill-cat:hover{border-color:var(--line-2);}
+  .skill-cat .head{display:flex;align-items:center;gap:11px;margin-bottom:15px;}
+  .skill-cat .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .skill-cat .ic svg{width:19px;height:19px;}
+  .skill-cat h3{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);font-family:var(--mono);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:.8rem;color:var(--ink);padding:6px 11px;border-radius:var(--pill);background:var(--surface-2);border:1px solid var(--line);transition:var(--t);}
+  .chip:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* experience */
+  .timeline{position:relative;padding-left:34px;}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line-2);}
+  .tl-item{position:relative;margin-bottom:22px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transition:var(--t);}
+  .tl-item:hover::before{box-shadow:0 0 0 5px var(--accent-soft);}
+  .job{padding:28px 30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:var(--t);}
+  .job:hover{border-color:var(--line-2);transform:translateX(3px);}
+  .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;}
+  .job-role{font-size:1.2rem;font-weight:600;color:var(--ink);}
+  .job-co{color:var(--accent);}
+  .job-meta{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap;}
+  .job-loc{font-family:var(--mono);font-size:.72rem;color:var(--faint);margin:5px 0 18px;}
+  .job ul{display:grid;gap:11px;}
+  .job li{position:relative;padding-left:24px;font-size:.94rem;color:var(--muted);line-height:1.6;}
+  .job li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg);}
+  .job li b{font-family:var(--mono);font-weight:700;color:var(--accent-2);font-size:.84rem;}
+
+  /* projects */
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);margin-bottom:24px;transition:var(--t);}
+  .proj:last-child{margin-bottom:0;}
+  .proj:hover{border-color:var(--accent);}
+  .proj .visual{position:relative;min-height:280px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 20%,rgba(232,178,76,.14),transparent 60%),var(--surface-2);overflow:hidden;}
+  .proj .visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;opacity:.5;}
+  .proj .visual .big{position:relative;width:96px;height:96px;border-radius:24px;background:var(--accent-soft);border:1px solid rgba(232,178,76,.3);color:var(--accent);display:flex;align-items:center;justify-content:center;}
+  .proj .visual .big svg{width:48px;height:48px;}
+  .proj .body{padding:34px 36px;}
+  .proj .pno{font-family:var(--mono);font-size:.72rem;color:var(--faint);}
+  .proj .body h3{font-size:1.3rem;font-weight:600;color:var(--ink);margin:8px 0 14px;}
+  .proj .body p{font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:18px;}
+  .proj .tech-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .ttag{font-family:var(--mono);font-size:.72rem;color:var(--ink);padding:5px 10px;border-radius:7px;background:var(--bg-2);border:1px solid var(--line);}
+  .proj.flip .visual{order:2;}
+
+  /* education */
+  .edu-grid{display:grid;gap:18px;}
+  .edu{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:30px 32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:var(--t);}
+  .edu:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .edu .ic{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .edu .ic svg{width:25px;height:25px;}
+  .edu .deg{font-size:1.2rem;font-weight:600;color:var(--ink);}
+  .edu .sch{font-size:.94rem;color:var(--muted);margin-top:5px;}
+  .edu .when{font-family:var(--mono);font-size:.8rem;color:var(--accent);white-space:nowrap;}
+  .edu-left{display:flex;align-items:center;gap:20px;}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .contact-cards{display:grid;gap:13px;}
+  .ccard{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);transition:var(--t);}
+  .ccard:hover{border-color:var(--accent);transform:translateX(3px);}
+  .ccard .ic{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .ccard .ic svg{width:19px;height:19px;}
+  .ccard .cl{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);}
+  .ccard .cv{font-size:.95rem;color:var(--ink);margin-top:3px;word-break:break-word;}
+  .ccard .cv .ph{color:var(--accent);}
+
+  /* footer */
+  .footer{padding:42px 0;border-top:1px solid var(--line);}
+  .footer .container{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+  .footer p{font-family:var(--mono);font-size:.76rem;color:var(--faint);}
+  .footer .fs{display:flex;gap:11px;}
+  .footer .fs a{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:var(--t);}
+  .footer .fs a:hover{border-color:var(--accent);color:var(--accent);}
+  .footer .fs svg{width:16px;height:16px;}
+
+  .totop{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:13px;background:var(--accent);color:#15100A;border:none;cursor:pointer;font-size:1.15rem;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:var(--t);z-index:90;box-shadow:0 8px 20px rgba(232,178,76,.3);}
+  .totop.show{opacity:1;pointer-events:auto;transform:none;}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:960px){
+    .tech-grid{grid-template-columns:repeat(2,1fr);}
+    .skill-grid{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .proj{grid-template-columns:1fr;}
+    .proj.flip .visual{order:0;}
+    .proj .visual{min-height:200px;}
+    .contact-grid{grid-template-columns:1fr;gap:30px;}
+  }
+  @media (max-width:680px){
+    .nav-links{position:fixed;inset:0 0 0 auto;width:min(80vw,300px);flex-direction:column;background:#0E121A;border-left:1px solid var(--line);padding:90px 30px;gap:6px;transform:translateX(100%);transition:transform var(--t);z-index:95;align-items:flex-start;box-shadow:-18px 0 40px rgba(0,0,0,.5);}
+    .nav-links.open{transform:none;}
+    .nav-links a{font-size:1rem;padding:11px 0;width:100%;border-bottom:1px solid var(--line);}
+    .menu-btn{display:flex;z-index:96;}
+    .nav .badge{display:none;}
+    .tech-grid,.skill-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .section{padding:74px 0;}
+    .job,.proj .body{padding-left:22px;padding-right:22px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto !important;}
+    .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    .hero .role .cur,.badge .dot,.down{animation:none;}
+  }
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#top" class="logo"><span class="mk">SH</span> Sampathreddy Hanmanthu</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <span class="badge"><span class="dot"></span> Open to opportunities</span>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="inner">
+      <span class="hero-eyebrow">AI/ML Engineer · USA — open to relocate</span>
+      <h1>Sampathreddy Hanmanthu</h1>
+      <div class="role">Building <span class="typed" id="typed"></span><span class="cur"></span></div>
+      <p class="desc">4+ years designing, training, and deploying large-scale machine learning and LLM systems — from real-time fraud detection to RAG pipelines, NLP, and production MLOps that move real business metrics.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View work <span class="arr">&rarr;</span></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="socials">
+        <a href="https://linkedin.com/in/srhreddy0207" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="mailto:srhreddy0207@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.93 5.49a3 3 0 01-3.14 0L1.5 8.67z"/><path d="M22.5 6.91V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.16l9.71 5.98a1.5 1.5 0 001.58 0L22.5 6.91z"/></svg></a>
+      </div>
+    </div>
+    <a href="#about" class="down" aria-label="Scroll to content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="center reveal">
+        <span class="label">My story</span>
+        <h2 class="title">Models that earn their place in production</h2>
+      </div>
+      <div class="about-text reveal">
+        <p>I'm an AI/ML engineer with 4+ years designing, training, and deploying large-scale machine learning models and LLM solutions. I work primarily in <strong>Python, PyTorch, and TensorFlow</strong>, with deep experience in <strong>NLP, RAG pipelines, predictive modeling</strong>, and the MLOps that keep models reliable once they ship.</p>
+        <p>Across payments and healthcare, my focus stays the same: turning complex business requirements into <strong>scalable, production-ready AI</strong> — fraud detection that saves real money, LLM systems that cut manual review, and pipelines that stay fast, monitored, and accurate at high volume.</p>
+      </div>
+
+      <div class="stats reveal" style="margin-top:54px">
+        <div class="stat"><div class="n" data-count="4" data-suffix="+">0</div><div class="l">Years of experience</div></div>
+        <div class="stat"><div class="n" data-count="1.2" data-prefix="$" data-suffix="M">0</div><div class="l">Annual risk savings</div></div>
+        <div class="stat"><div class="n" data-count="91" data-suffix="%">0</div><div class="l">Peak model accuracy</div></div>
+        <div class="stat"><div class="n" data-count="99.5" data-suffix="%">0</div><div class="l">Production reliability</div></div>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
+          <h3>ML &amp; Frameworks</h3>
+          <div class="tk">Python · PyTorch · TensorFlow · Scikit-learn</div>
+          <p>Model design, feature engineering, and tuning across classification, regression, and forecasting.</p>
+        </div>
+        <div class="tech reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a4 4 0 014 4 4 4 0 010 8 4 4 0 01-8 0 4 4 0 010-8 4 4 0 014-4z"/><path d="M12 7v8M8 11h8"/></svg></div>
+          <h3>LLMs &amp; Generative AI</h3>
+          <div class="tk">LangChain · Hugging Face · RAG · Fine-Tuning · LoRA</div>
+          <p>Retrieval-augmented systems, prompt engineering, and fine-tuned models in real workflows.</p>
+        </div>
+        <div class="tech reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16a4 4 0 010-8 5 5 0 019.6-1.5A4.5 4.5 0 1118 16H6z"/></svg></div>
+          <h3>MLOps &amp; Cloud</h3>
+          <div class="tk">AWS · Docker · Kubernetes · CI/CD · Drift Detection</div>
+          <p>Versioned deployment, monitoring, and real-time inference at sub-200ms latency.</p>
+        </div>
+        <div class="tech reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-7"/></svg></div>
+          <h3>Data &amp; Analytics</h3>
+          <div class="tk">ETL · Feature Engineering · Power BI · Tableau</div>
+          <p>Structured and unstructured pipelines, plus dashboards that turn model output into decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section alt" id="skills">
+    <div class="container">
+      <div class="reveal">
+        <span class="label">Skills &amp; tools</span>
+        <h2 class="title">The AI/ML stack</h2>
+        <p class="subtitle">Grouped from frameworks and modeling through to deployment, data, and business impact.</p>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-cat reveal">
+          <div class="head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div><h3>Programming &amp; Frameworks</h3></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Hugging Face</span><span class="chip">LangChain</span><span class="chip">LoRA</span><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">SQL</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a4 4 0 014 4 4 4 0 010 8 4 4 0 01-8 0 4 4 0 010-8 4 4 0 014-4z"/><path d="M12 7v8M8 11h8"/></svg></div><h3>Machine Learning &amp; AI</h3></div>
+          <div class="chips"><span class="chip">LLMs</span><span class="chip">Generative AI</span><span class="chip">RAG Pipelines</span><span class="chip">Fine-Tuning</span><span class="chip">Prompt Engineering</span><span class="chip">Predictive Modeling</span><span class="chip">Time-Series Forecasting</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">NLP</span><span class="chip">Embeddings</span><span class="chip">Vector Search</span><span class="chip">Anomaly Detection</span><span class="chip">Recommendation Systems</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div><h3>Data Engineering &amp; Pipelines</h3></div>
+          <div class="chips"><span class="chip">ETL</span><span class="chip">Feature Engineering</span><span class="chip">Data Processing</span><span class="chip">Data Cleaning</span><span class="chip">Structured &amp; Unstructured Integration</span><span class="chip">Big Data Handling</span><span class="chip">Cloud Data Workflows</span><span class="chip">Data Lakes</span><span class="chip">Data Warehousing</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16a4 4 0 010-8 5 5 0 019.6-1.5A4.5 4.5 0 1118 16H6z"/></svg></div><h3>MLOps &amp; Deployment</h3></div>
+          <div class="chips"><span class="chip">CI/CD</span><span class="chip">Model Versioning</span><span class="chip">Monitoring &amp; Drift Detection</span><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span><span class="chip">Scalable AI Microservices</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">API Development</span><span class="chip">Real-Time &amp; Batch Inference</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-7"/></svg></div><h3>Analytics &amp; Visualization</h3></div>
+          <div class="chips"><span class="chip">Data-Driven Decisions</span><span class="chip">Dashboarding</span><span class="chip">A/B Testing</span><span class="chip">Model Validation</span><span class="chip">Explainability &amp; Compliance</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Plotly</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 20c0-2.2 1.2-3.6 3.5-3.6"/></svg></div><h3>Collaboration &amp; Impact</h3></div>
+          <div class="chips"><span class="chip">Cross-Functional Collaboration</span><span class="chip">Stakeholder Management</span><span class="chip">AI Solution Adoption</span><span class="chip">Translating Requirements</span><span class="chip">Operational Efficiency</span><span class="chip">Process Automation</span><span class="chip">Cost Reduction</span><span class="chip">KPI Optimization</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="reveal">
+        <span class="label">Experience</span>
+        <h2 class="title">Where I've shipped</h2>
+        <p class="subtitle">AI/ML systems across payments and healthcare, at real scale.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="job">
+            <div class="job-head">
+              <div class="job-role">AI Engineer <span class="job-co">/ Stripe</span></div>
+              <div class="job-meta">Jan 2024 — Present</div>
+            </div>
+            <div class="job-loc">USA</div>
+            <ul>
+              <li>Designed and deployed scalable AI/ML models for payment intelligence and fraud detection, reducing fraudulent transaction rates <b>28%</b> and saving an estimated <b>$1.2M</b> annually in risk exposure.</li>
+              <li>Built and optimized LLM-based systems for financial document analysis and automated query resolution, cutting manual review effort <b>40%</b> and improving response time <b>35%</b>.</li>
+              <li>Developed end-to-end ML pipelines — ingestion, preprocessing, training, validation, deployment — in Python, TensorFlow, and Scikit-Learn, enabling real-time inference at <b>sub-200ms</b> latency.</li>
+              <li>Integrated AI services with REST APIs and deployed on AWS (EC2, S3, SageMaker, Lambda), improving deployment efficiency <b>30%</b> through CI/CD automation.</li>
+              <li>Lifted prediction accuracy from <b>82%</b> to <b>91%</b> via advanced feature engineering and hyperparameter tuning, and held <b>99.5%</b> model reliability with monitoring and drift detection.</li>
+              <li>Collaborated with data engineers, product, and compliance in an Agile/Scrum environment, accelerating release cycles <b>25%</b> while maintaining PCI and security standards.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="job">
+            <div class="job-head">
+              <div class="job-role">AI/ML Engineer <span class="job-co">/ Tata Elxsi</span></div>
+              <div class="job-meta">Jan 2021 — Dec 2022</div>
+            </div>
+            <div class="job-loc">India</div>
+            <ul>
+              <li>Developed demand-forecasting ML models with time-series and regression techniques, improving inventory planning accuracy and reducing overstock <b>25%</b>.</li>
+              <li>Designed anomaly detection systems to flag irregular pharmacy transactions, reducing operational errors <b>30%</b> and supporting compliance initiatives.</li>
+              <li>Automated end-to-end ETL pipelines unifying structured and unstructured healthcare data, accelerating training cycles and improving data reliability <b>35%</b>.</li>
+              <li>Applied NLP across <b>50K+</b> patient feedback and prescription records, generating insights that improved reporting efficiency <b>30%</b>.</li>
+              <li>Ran model validation and A/B testing for predictive algorithms, achieving <b>95%</b> accuracy while ensuring compliance.</li>
+              <li>Deployed AI-powered recommendation engines for medication management — improving patient adherence <b>20%</b> — and cut inference latency <b>40%</b> with cloud-based deployment workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section alt" id="projects">
+    <div class="container">
+      <div class="reveal">
+        <span class="label">Featured projects</span>
+        <h2 class="title">Things I've built</h2>
+        <p class="subtitle">Predictive modeling and applied LLMs, end to end.</p>
+      </div>
+
+      <div class="proj reveal">
+        <div class="visual"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 3 5-7"/><circle cx="7" cy="15" r="1.2"/><circle cx="10" cy="11" r="1.2"/><circle cx="13" cy="14" r="1.2"/><circle cx="18" cy="7" r="1.2"/></svg></div></div>
+        <div class="body">
+          <div class="pno">P-01</div>
+          <h3>Customer Churn Prediction</h3>
+          <p>An end-to-end ML pipeline on 500K+ customer records using Random Forest and XGBoost to predict churn at 91% accuracy. Engineered the key drivers and interpreted model outputs into actionable signals, giving the business clear, targeted customer-retention strategies rather than raw scores.</p>
+          <div class="tech-tags"><span class="ttag">Python</span><span class="ttag">Scikit-learn</span><span class="ttag">Random Forest</span><span class="ttag">XGBoost</span><span class="ttag">Feature Engineering</span><span class="ttag">Pandas</span></div>
+        </div>
+      </div>
+
+      <div class="proj flip reveal">
+        <div class="visual"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16a1 1 0 011 1v9a1 1 0 01-1 1H9l-4 3v-3H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div></div>
+        <div class="body">
+          <div class="pno">P-02</div>
+          <h3>Transaction Chatbot</h3>
+          <p>A conversational AI system built with LangChain, Python, and RESTful APIs, handling 10K+ daily transactions and reducing fraud false positives 18%. Streamlit dashboards added real-time monitoring and analytics, improving incident response time 30% while holding 99.9% uptime.</p>
+          <div class="tech-tags"><span class="ttag">LangChain</span><span class="ttag">Python</span><span class="ttag">REST APIs</span><span class="ttag">LLMs</span><span class="ttag">Streamlit</span><span class="ttag">Real-Time Analytics</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="reveal">
+        <span class="label">Education</span>
+        <h2 class="title">Academic background</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu reveal">
+          <div class="edu-left">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div>
+            <div>
+              <div class="deg">Master's in Computer Science</div>
+              <div class="sch">University of Central Missouri, USA</div>
+            </div>
+          </div>
+          <div class="when">Jan 2023 — Dec 2024</div>
+        </div>
+        <div class="edu reveal">
+          <div class="edu-left">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div>
+            <div>
+              <div class="deg">Bachelor's in Computer Science</div>
+              <div class="sch">Avanthi Institute of Engineering and Technology, India</div>
+            </div>
+          </div>
+          <div class="when">Jul 2018 — Jul 2022</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section alt" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="label">Get in touch</span>
+          <h2 class="title">Let's put a model into production</h2>
+          <p style="margin-bottom:30px">Open to AI/ML and LLM engineering roles across the US. Email is the fastest way to reach me — happy to walk through model design, deployment, or any project in detail.</p>
+          <a href="mailto:srhreddy0207@gmail.com" class="btn btn-primary">Send an email <span class="arr">&rarr;</span></a>
+        </div>
+        <div class="contact-cards reveal">
+          <a class="ccard" href="mailto:srhreddy0207@gmail.com">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <div><div class="cl">Email</div><div class="cv">srhreddy0207@gmail.com</div></div>
+          </a>
+          <a class="ccard" href="tel:+13139493849">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-3 2a14 14 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"/></svg></div>
+            <div><div class="cl">Phone</div><div class="cv">+1 (313) 949-3849</div></div>
+          </a>
+          <a class="ccard" href="https://linkedin.com/in/srhreddy0207" target="_blank" rel="noopener">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></div>
+            <div><div class="cl">LinkedIn</div><div class="cv"><span class="ph">linkedin.com/in/srhreddy0207 →</span></div></div>
+          </a>
+          <div class="ccard">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><div class="cl">Location</div><div class="cv">USA · Open to relocate</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="yr"></span> Sampathreddy Hanmanthu — AI/ML Engineer</p>
+      <div class="fs">
+        <a href="https://linkedin.com/in/srhreddy0207" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="mailto:srhreddy0207@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.93 5.49a3 3 0 01-3.14 0L1.5 8.67z"/><path d="M22.5 6.91V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.16l9.71 5.98a1.5 1.5 0 001.58 0L22.5 6.91z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var nav = document.getElementById('nav');
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 30);
+    totop.classList.toggle('show', y > 700);
+  });
+  totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    nav.classList.toggle('menu-open', open);
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); menuBtn.classList.remove('open'); nav.classList.remove('menu-open'); });
+  });
+
+  // counters + reveal
+  var counted = new WeakSet();
+  function runCount(el){
+    if(counted.has(el)) return; counted.add(el);
+    var target = parseFloat(el.dataset.count);
+    var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    var decimals = (String(el.dataset.count).split('.')[1] || '').length;
+    if(reduce){ el.textContent = pre + target.toFixed(decimals) + suf; return; }
+    var dur = 1300, start = performance.now();
+    function step(now){
+      var p = Math.min((now-start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.textContent = pre + (target*eased).toFixed(decimals) + suf;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(runCount);
+      io.unobserve(e.target);
+    });
+  }, {threshold:.16, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // typed role
+  var roles = ['fraud detection at scale.', 'production LLM systems.', 'RAG pipelines.', 'predictive ML models.'];
+  var typedEl = document.getElementById('typed');
+  if(reduce){ typedEl.textContent = roles[0]; }
+  else {
+    var pi=0, ci=0, deleting=false;
+    (function tick(){
+      var w = roles[pi];
+      typedEl.textContent = w.slice(0, ci);
+      if(!deleting){
+        if(ci < w.length){ ci++; setTimeout(tick, 62); }
+        else { deleting=true; setTimeout(tick, 1500); }
+      } else {
+        if(ci > 0){ ci--; setTimeout(tick, 32); }
+        else { deleting=false; pi=(pi+1)%roles.length; setTimeout(tick, 320); }
+      }
+    })();
+  }
+
+  // particle network (vanilla, gold)
+  (function(){
+    var canvas = document.getElementById('net'); if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w, h, dpr, parts = [], raf = null, running = false;
+    var COLOR = '232,178,76', LINK = 132;
+    function size(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = canvas.parentElement.getBoundingClientRect();
+      w = r.width; h = r.height;
+      canvas.width = w*dpr; canvas.height = h*dpr;
+      canvas.style.width = w+'px'; canvas.style.height = h+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function make(){
+      var count = Math.min(Math.floor(w*h/13000), 88);
+      parts = [];
+      for(var i=0;i<count;i++){
+        parts.push({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.32, vy:(Math.random()-.5)*.32, r:Math.random()*1.6+0.8});
+      }
+    }
+    function frame(move){
+      ctx.clearRect(0,0,w,h);
+      var i,j,a,b,dx,dy,d;
+      if(move){
+        for(i=0;i<parts.length;i++){
+          a=parts[i]; a.x+=a.vx; a.y+=a.vy;
+          if(a.x<0||a.x>w)a.vx*=-1; if(a.y<0||a.y>h)a.vy*=-1;
+        }
+      }
+      for(i=0;i<parts.length;i++){
+        for(j=i+1;j<parts.length;j++){
+          a=parts[i]; b=parts[j]; dx=a.x-b.x; dy=a.y-b.y; d=Math.sqrt(dx*dx+dy*dy);
+          if(d<LINK){
+            ctx.strokeStyle='rgba('+COLOR+','+(0.18*(1-d/LINK))+')';
+            ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+      for(i=0;i<parts.length;i++){
+        a=parts[i]; ctx.fillStyle='rgba('+COLOR+',.72)';
+        ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+      }
+    }
+    function loop(){ frame(true); raf=requestAnimationFrame(loop); }
+    function start(){ if(running) return; running=true; loop(); }
+    function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=null; }
+    function build(){ size(); make(); if(reduce){ frame(false); } else { stop(); start(); } }
+    build();
+    var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(function(){ stop(); build(); }, 200); });
+    if(!reduce){
+      var hero = canvas.parentElement;
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ start(); } else { stop(); } });
+      }, {threshold:0}).observe(hero);
+      document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } else { start(); } });
+    }
+  })();
+
+  // placeholder links
+  document.querySelectorAll('[data-ph]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      alert('Add your '+a.dataset.ph+' URL in the HTML — search for data-ph="'+a.dataset.ph+'" and set the href.');
+    });
+  });
+</script>
+</body>
+</html>
